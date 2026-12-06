@@ -170,6 +170,16 @@ The archived first draft, version `0.1.0`, has version DOI
 Citation metadata is provided in [`CITATION.cff`](CITATION.cff).
 The repository is `tavisrudd/continuation-graph-rigidity` on GitHub.
 
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted throughout
+with proof exploration, literature research, symbolic and finite computation,
+code and formal-proof development, verification, and manuscript drafting and
+revision. The author assumes responsibility for the manuscript and its
+accompanying artifacts; this revised draft remains subject to author and
+external review.
+
 ## License
 
 The manuscript is licensed under the Creative Commons Attribution 4.0
