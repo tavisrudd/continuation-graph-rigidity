@@ -41,7 +41,7 @@ make boundary
 The latter regenerates in memory and requires byte equality with `boundary.json`.
 The census was generated with SageMath 10.7 and byte-reproduced with SageMath 10.9.
 Independent replay uses nauty; the Nix lock fixes the environment
-for subsequent replays. `SHA256SUMS` records load-bearing source and output hashes;
+for subsequent replays. `SHA256SUMS` records the hashes of the source and output files the claims use;
 `file-sizes.json` records byte counts. Hashes establish integrity, not authorship.
 
 ## Recognition and controls
