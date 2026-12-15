@@ -6,7 +6,7 @@ Tavis Rudd — November 2026.
 
 ## Read the paper
 
-[**Open the paper (PDF) →**](continuation_graph_rigidity.pdf)
+[**Open the paper (PDF) →**](https://tavisrudd.github.io/continuation-graph-rigidity/continuation_graph_rigidity.pdf)
 
 Choose four points in a projective plane over a field, with no three on a
 line. Keep the points that can be added without creating a collinear triple,
@@ -148,7 +148,7 @@ benchmark instructions are in the [verification guide](verification/README.md).
 
 ## Files
 
-- [Manuscript PDF](continuation_graph_rigidity.pdf) and
+- [Manuscript PDF](https://tavisrudd.github.io/continuation-graph-rigidity/continuation_graph_rigidity.pdf) and
   [LaTeX source](continuation_graph_rigidity.tex).
 - [`verification/`](verification/) contains the recognizer, exact census,
   independent replay, tests, benchmarks, and claim/evidence maps.
