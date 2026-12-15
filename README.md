@@ -103,10 +103,8 @@ also follow from the uniform proof. The census itself is an exact computation. S
 from incidence; a separate Python implementation constructs them from
 coordinate equality and uses nauty to check full automorphism-group orders.
 Both enumerate the resolutions to exhaustion. The census certificate is
-byte-identical to the archived v0.1.0 artifact (DOI
-[10.5281/zenodo.22651106](https://doi.org/10.5281/zenodo.22651106), Git revision
-`31eff40f6cfd61dd1996e4199da2e22f3522c21c`); this revised manuscript and
-recognizer are later changes. The two routes share the
+byte-identical to the archived [v0.1.0 artifact](https://github.com/tavisrudd/continuation-graph-rigidity/commit/31eff40f6cfd61dd1996e4199da2e22f3522c21c).
+The revised manuscript and recognizer came later. The two routes share the
 exact-cover recursion. The certificate records the resolutions, group
 generators, and exceptional automorphisms. See the
 [verification guide](verification/README.md) for the precise trust boundary.
