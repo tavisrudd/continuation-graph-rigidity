@@ -30,9 +30,10 @@
 
 \title{Reconstructing Projective Frames from Their Continuation Graphs}
 \author{Tavis Rudd}
-\date{November 2026}
+\date{December 2026}
 
 \input{formal-annotations.tex}
+\input{reader-annotations.tex}
 
 \begin{document}
 \maketitle
@@ -69,7 +70,7 @@ graph; semilinear group; graph automorphism; Hamming isometry; code extension.
 \noindent\textbf{2020 Mathematics Subject Classification.} 51E21, 05C25,
 20B25, 94B27.
 
-\section{Introduction}
+\section{Introduction}\label{sec:introduction}\ReaderCites{BCPS,FHMW,BGMS,Dyshko,GPZ,HalKap,Havlicek,AAS}
 
 Choose four points in a projective plane over a field, with no three on a line.
 Keep the points that can be added without creating a collinear triple,
@@ -115,9 +116,9 @@ continuation set,
   \qquad \Aut(G_K)\cong S_4\times\Aut(F).
 \]
 In particular $|\Aut(G_K)|=24e$ when $F=\F_q$ with $q=p^e$.
-\end{theorem}
+\end{theorem}\ReaderInteractive{powers}
 
-\begin{corollary}[Reconstruction and extension]\label{cor:reconstruction}\coverage{absent}\uses{thm:main,prop:normal,cor:frame-traces,lem:centre-seeds,lem:frobenius,cor:four-pencils}
+\begin{corollary}[Reconstruction and extension]\label{cor:reconstruction}\coverage{absent}\uses{prop:normal,cor:frame-traces,lem:centre-seeds,cor:four-pencils}
 Let $K\subset\PG(2,F)$ and $J\subset\PG(2,F')$ be projective frames,
 where $|F|\ge9$ and $F'$ is any field. Every graph isomorphism
 $f:G_K\to G_J$ forces $F\cong F'$ and is induced by a unique semilinear
@@ -217,7 +218,7 @@ proof recovers their separate roles before identifying the field action.
 The configuration-space interpretation of these fibres is optional
 background in Section~\ref{sec:remarks}.
 
-Fundamental theorems with restricted input give a second comparison. On
+\ReaderScope{passage:real}{Real projective comparison}Fundamental theorems with restricted input give a second comparison. On
 the projective line, theorems of von Staudt type show that permutations
 preserving harmonic quadruples, or quadruples with a prescribed
 cross-ratio, are semilinear; see~\cite[Section~1]{HalKap} and the survey
@@ -235,7 +236,7 @@ four independent relabellings of the punctured alphabet $D_F$.
 Corollary~\ref{cor:four-pencils} is the resulting planar statement for
 tangent traces. In the continuation graph neither the lines nor their
 pencils are given; Sections~\ref{sec:traces} and~\ref{sec:centres}
-recover them.
+recover them.\ReaderScopeEnd
 
 \paragraph{Boundary and reading guide.}
 The lower boundary is genuine.  One-point continuation graphs are disjoint
@@ -358,12 +359,12 @@ After normalizing $Z=1$, avoiding them gives the displayed set $\Omega_F$.
 The parameters $x$, $y$, $x/y$, and $(x-1)/(y-1)$ label lines through
 $(0:1:0)$, $(1:0:0)$, $(0:0:1)$, and $(1:1:1)$, respectively. These
 are the four pencil parameters in \eqref{eq:coordinates}, so the claims
-on adjacency follow from Proposition~\ref{prop:intersection}.
+on adjacency follow from Proposition~\ref{prop:intersection}.\uses{prop:intersection}
 \end{proof}
 
 
 \section{Intrinsic recovery of tangent traces}
-\label{sec:traces}
+\label{sec:traces}\ReaderPartOf{thm:main}
 
 For a tangent line $\ell$, write $B_\ell=\ell\cap V_K$.  This is a clique
 of $G_K$, but a clique need not a priori lie on one tangent: different
@@ -408,7 +409,7 @@ the two exchanged parallel lines. Candidates for two distinct
 transpositions differ by a triangle-side vector. Their assignments agree
 nowhere, so they cannot be adjacent.
 
-The two three-cycle candidates are $R=(c,a)$ and $S=(b,c)$, each requiring
+\ReaderScope{passage:cycles}{Three-cycle candidates}The two three-cycle candidates are $R=(c,a)$ and $S=(b,c)$, each requiring
 $ab+bc+ca=0$. For example, the assignment $\pi_R=(u\ v\ w)$, with $R=(h,j)$, gives
 \[
  bh=(a-1)j,\qquad (b-1)(h-1)=aj,\qquad bh=a(j-1).
@@ -421,7 +422,7 @@ would have direction $t$. This contradicts
  \det(R-P,S-P)=a^2+b^2+c^2-ab-bc-ca
              =(a+b+c)^2-3(ab+bc+ca)=1.
 \]
-This identity also holds in characteristics two and three.
+This identity also holds in characteristics two and three.\ReaderScopeEnd
 
 Finally, for a transposition and a cycle, relabel the triangle so the
 transposition swaps $v,w$. Its candidate is $(1-a,1-b)$; agreement at
@@ -438,7 +439,7 @@ $\F_7$, the five points
 \]
 have words $(2,3,3,4)$, $(2,4,4,5)$, $(5,4,3,6)$,
 $(6,2,3,5)$, $(6,4,5,4)$, respectively. Every pair agrees in one position,
-and no position is constant on all five.
+and no position is constant on all five.\uses{prop:normal}
 \end{proof}
 
 \begin{corollary}[Frame tangent-trace recovery]\label{cor:frame-traces}\coverage{absent}\uses{lem:frame-clique,prop:normal}
@@ -452,11 +453,11 @@ is finite and infinitely many otherwise.
 Lemma~\ref{lem:frame-clique} puts every larger clique in a trace.
 It also makes each full trace maximal: a trace with an outside vertex
 adjoined lies in no trace, since its two or more trace points determine
-the tangent, so it would contradict the same bound.
+the tangent, so it would contradict the same bound.\uses{prop:normal,lem:frame-clique}
 \end{proof}
 
 \section{Intrinsic recovery of selected centres}
-\label{sec:centres}
+\label{sec:centres}\ReaderPartOf{thm:main}
 
 For a frame with $|F|\ge9$, form the disjointness graph $D_K$ on the
 recovered tangent traces: two traces are adjacent when their legal point
@@ -494,7 +495,7 @@ fills it. Conversely, every class is obtained from any of its edges.
 \end{proof}
 
 \section{The four-point frame}
-\label{sec:frame}
+\label{sec:frame}\ReaderPartOf{thm:main}\ReaderCites{Albert,BCPS}
 
 The geometric step has recovered four partitions into tangent traces.
 We now ask which permutations of their labels preserve the graph. Three
@@ -530,7 +531,7 @@ Let $F,F'$ be fields with $|F|\geq5$. Suppose bijections
 $\alpha,\beta,\gamma:D\to D'$ satisfy \eqref{eq:mult} for all distinct
 $x,y\in D$.  Then $\alpha=\beta=\gamma=\chi|_D$ for a group isomorphism
 $\chi:F^\times\to F'^\times$ with $\chi(1)=1$.
-\end{lemma}
+\end{lemma}\uses{eq:mult}\ReaderCites{Albert,BCPS}
 
 Without the puncture the corresponding fact is classical: isotopic groups
 are isomorphic, by Albert's theorem~\cite[Theorem~2]{Albert}; see
@@ -573,7 +574,7 @@ $\alpha,\beta,\gamma,\delta:D\to D'$ satisfy both \eqref{eq:mult} and
 \eqref{eq:shift}, then all four are restrictions of one field isomorphism
 $F\to F'$. In particular, for $F'=F$ they are restrictions of one field
 automorphism.
-\end{lemma}
+\end{lemma}\uses{lem:isotopy,eq:mult,eq:shift}
 
 \begin{proof}
 Lemma~\ref{lem:isotopy} gives
@@ -663,7 +664,7 @@ At least $|F|-2\ge3$ such lines pass through $k_i$, so $g(k_i)=j_i$. If
 $g$ and $g'$ both induce $f$, then $g^{-1}g'$ fixes every legal point and
 every frame point. After normalization it is induced by a field
 automorphism, which fixes each $x\in D$ because $x$ occurs as a first
-coordinate; it also fixes $0$ and $1$, so it is the identity.
+coordinate; it also fixes $0$ and $1$, so it is the identity.\uses{prop:normal,lem:frobenius,eq:coordinates,eq:mult,eq:shift}
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -688,7 +689,7 @@ Its action is faithful: an element fixing every legal point fixes each
 recovered trace, hence each centre. After normalization it is a field
 automorphism. Every $x\in D$ occurs as a first coordinate, so this
 field automorphism fixes $D$ and also $0,1$, and is the identity.
-\proves{thm:main}
+\proves{thm:main}\uses{cor:frame-traces,lem:centre-seeds,prop:normal,lem:frobenius,eq:mult,eq:shift}
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:reconstruction}]
@@ -703,7 +704,7 @@ both graphs intrinsically; hence $f$ carries traces to traces and classes
 to classes. Order the frame points of $J$ to match the classes under $f$.
 Corollary~\ref{cor:four-pencils} then gives $F\cong F'$ and a unique
 semilinear bijection inducing $f$, which carries $K$ to $J$.
-\proves{cor:reconstruction}
+\proves{cor:reconstruction}\uses{prop:normal,cor:frame-traces,lem:centre-seeds,cor:four-pencils}
 \end{proof}
 
 \begin{corollary}[Hamming-space extension]\label{cor:code-extension}\coverage{absent}\uses{thm:main,prop:normal,cor:frame-traces,lem:centre-seeds}
@@ -730,10 +731,10 @@ partitions extends each such automorphism to a position permutation and
 four symbol permutations. The four restricted partitions are distinct,
 and every symbol occurs in each position. An ambient Hamming isometry
 fixing every codeword therefore fixes the positions and all symbols,
-proving injectivity. Theorem~\ref{thm:main} identifies the group.
+proving injectivity. Theorem~\ref{thm:main} identifies the group.\uses{prop:normal,thm:main,cor:frame-traces,lem:centre-seeds}
 \end{proof}
 
-The action can be written directly on words. Set
+\ReaderScope{passage:words}{Frame permutations on words}The action can be written directly on words. Set
 $(a,b,c,d)=(x,y,x/y,(x-1)/(y-1))$. The three adjacent transpositions
 of the ordered frame induce
 \[
@@ -748,7 +749,7 @@ $(x,y)\mapsto(x/y,1/y)$ and $(x,y)\mapsto(1-x,1-y)$, respectively:
 the corresponding projectivities swap the first two coordinate points,
 the second and third, and the third with $(1:1:1)$. Thus they generate
 $S_4$. Together with componentwise Frobenius they generate the full
-Hamming stabilizer; the formulas also show that Frobenius commutes with them.
+Hamming stabilizer; the formulas also show that Frobenius commutes with them.\ReaderScopeEnd
 
 The natural alphabet has $Q$ symbols, which need not be a prime power.
 The Singleton bound for length four and distance three is $Q^2$;
@@ -756,7 +757,7 @@ thus this code is not MDS. Hamming-space extension recovers position and
 symbol actions; Theorem~\ref{thm:main} further identifies their projective
 semilinear origin.
 
-\begin{remark}[The small-order boundary]\label{rem:small-order}\coverage{absent}\uses{prop:boundary,lem:isotopy}
+\begin{remark}[The small-order boundary]\label{rem:small-order}\coverage{absent}\uses{prop:boundary,lem:isotopy,lem:frobenius}
 The division-table lemmas already apply for $|F|\geq5$; the bound $|F|\geq9$
 enters only when the uncoloured graph is required to recover its four
 coordinate partitions, so it constrains only finite fields.  At $q=5$,
@@ -769,7 +770,7 @@ stabilizer does not act faithfully and extensions are not unique.
 \end{remark}
 
 
-\section{Recovery bounds for general arcs}\label{sec:general-recovery}
+\section{Recovery bounds for general arcs}\label{sec:general-recovery}\ReaderCites{Deza,FHMW}
 
 The following general bound applies to arcs in arbitrary finite projective
 planes. It is independent of the sharper frame argument.
@@ -780,7 +781,7 @@ trace, then
 \[
   |C|\leq k(k-2)+1.
 \]
-\end{lemma}
+\end{lemma}\ReaderCites{Deza,FHMW}
 
 \begin{proof}
 Fix $x\in C$ and partition $C\setminus\{x\}$ into sets $C_t$, where
@@ -828,14 +829,14 @@ Lemma~\ref{lem:clique} says that every clique above that threshold lies in
 one tangent trace.  Such a trace is maximal: a vertex adjacent to its whole
 trace would create a larger clique and hence would itself lie on the same
 tangent.  Conversely every maximal clique above the threshold is therefore
-the full trace containing it.
+the full trace containing it.\uses{lem:clique}
 \end{proof}
 
 For recovered nonempty tangent traces, again let $D_K$ join two traces
 when their legal point sets are disjoint. The same geometric counting
 argument gives the following general centre-recovery bound.
 
-\begin{theorem}[Centre-class recovery]\label{thm:centres}\coverage{absent}\uses{cor:frame-traces,thm:traces}
+\begin{theorem}[Centre-class recovery]\label{thm:centres}\coverage{absent}\uses{thm:traces}
 Assume $k\ge2$. Suppose all tangent traces are nonempty, pairwise distinct as vertex
 sets, and have been recovered; under \eqref{eq:trace-threshold} every
 trace has at least two vertices, so distinct tangents give distinct
@@ -892,10 +893,23 @@ to the field's additive structure.
 
 
 \begin{proposition}[One point]\label{prop:one-point}\coverage{absent}
-For a one-point arc in $\PG(n,q)$, the continuation graph is a disjoint
-union of $1+q+\cdots+q^{n-1}$ copies of $K_q$.  This structure permits permutations of individual clique fibres;
-semilinear rigidity does not hold uniformly for one-point arcs.
+If $K=\{a\}$ in any projective plane of order $q$, then $G_K$ is a disjoint
+union of $q+1$ copies of $K_q$. Every transposition of two adjacent
+vertices is a graph automorphism, and none is induced by a collineation.
 \end{proposition}
+
+\begin{proof}
+Every point other than $a$ is legal, and two legal points are adjacent
+exactly when they lie on a common line through $a$. Each of the $q+1$ lines
+through $a$ contains $q$ legal points, and distinct lines share none, which
+gives the $q+1$ cliques. Any permutation of the legal points on one line
+$\ell$ through $a$ that fixes all other legal points is therefore a graph
+automorphism. A collineation inducing it fixes every point outside $\ell$.
+Each point $x$ of $\ell$ is the intersection of $\ell$ with another line,
+which has $q\ge2$ points outside $\ell$ and is therefore fixed, as is $\ell$.
+Hence the collineation is the identity, so no transposition of two legal
+points on $\ell$ is induced by a collineation.
+\end{proof}
 
 \begin{theorem}[Two points]\label{thm:rook}\coverage{absent}
 If $K=\{a,b\}$ in any projective plane of order $q$, then
@@ -970,7 +984,7 @@ is uniform, not absolute: at $q=3$ the triangle graph is $K_4$, and its
 triangle stabilizer $C_2^2\rtimes S_3\cong S_4$ acts faithfully on all four
 legal points.
 
-\section{Recognition and coordinate certificates}\label{sec:algorithm}
+\section{Recognition and coordinate certificates}\label{sec:algorithm}\ReaderCites{JKL,Naik}
 
 The proof can be made constructive without searching through all
 permutations of the field alphabet. First recover the four partitions.
@@ -997,7 +1011,7 @@ is adjacent to four vertices of $B$. Conversely all other vertices of
 $B$ are adjacent to those four vertices. Every trace has size $q-3$ by
 the normal form. Any resulting clique of that size has at least six
 vertices, so Lemma~\ref{lem:frame-clique} places it in a tangent trace; equal
-sizes give equality.
+sizes give equality.\uses{prop:normal,lem:frame-clique}
 \end{proof}
 
 Closing four-clique seeds recovers the traces but examines
@@ -1026,7 +1040,7 @@ outside a trace has at most three neighbours on it. Since $v$ and $u$
 are neighbours of $w$ on $B_1$, at most one common neighbour lies in
 $B_1\setminus\{v,u\}$; likewise at most one lies in $B_2\setminus\{v,w\}$.
 For $i=3,4$, $v$ is a neighbour of $u$ on $B_i$, so at most two common
-neighbours lie in $B_i\setminus\{v\}$. Hence there are at most six.
+neighbours lie in $B_i\setminus\{v\}$. Hence there are at most six.\uses{prop:intersection,lem:seeds}
 \end{proof}
 
 For $q\in\{9,11\}$ the two bounds $q-6$ and $6$ do not separate; at
@@ -1204,12 +1218,12 @@ arbitrary inputs passing the preliminary checks, not only to frame graphs.
 The last pairwise adjacency check is also the independent certificate
 verification procedure.
 
-\emph{Optimality.}
+\ReaderScope{passage:optimality}{Optimality}\emph{Optimality.}
 The usual adversary argument applies. Let a correct deterministic procedure accept a frame graph $G$ without
 querying a pair $\{a,b\}$. Changing that one pair leaves every query
 answer unchanged, so the procedure also accepts the changed graph. Its
 edge count differs from $2(q-2)(q-3)(q-4)$, so by
-Proposition~\ref{prop:size} it is not a frame graph, a contradiction.
+Proposition~\ref{prop:size} it is not a frame graph, a contradiction.\ReaderScopeEnd\uses{prop:normal,lem:seeds,lem:local-trace,lem:centre-seeds,prop:size}
 \end{proof}
 
 \begin{proposition}[Size of the coordinate representation]\label{prop:size}\coverage{absent}\uses{prop:normal}
@@ -1221,7 +1235,7 @@ adjacency by equality in one coordinate.
 \begin{proof}
 Each coordinate fibre in the normal form has $q-3$ vertices. Distinct
 fibres through a vertex meet only at that vertex, so its neighbours
-split into four sets of size $q-4$. Count edges by summing degrees.
+split into four sets of size $q-4$. Count edges by summing degrees.\uses{prop:normal}
 \end{proof}
 
 The coordinate representation therefore uses $\Theta(q^2)$ field symbols
@@ -1259,7 +1273,7 @@ At $q=5,8$ the two resolutions form one orbit, and the stabilizer of the
 geometric resolution is exactly the ambient semilinear group, of index
 two. At $q=7,9,11$ every graph automorphism is ambient.
 The two resolutions share all twelve blocks at $q=5$ and no blocks at $q=8$.
-\end{proposition}
+\end{proposition}\ReaderCites{CensusArtifact}\ReaderInteractive{swap}
 \end{samepage}
 \begin{proof}[Computational proof and completeness]
 The archived census bundle~\cite{CensusArtifact}, identified in
@@ -1289,7 +1303,7 @@ exhaustive resolution census and the written lemmas already determine
 the full group orders; nauty is an independent cross-check. The
 bundle supplies an explicit representative of the other coset in each
 exceptional case; multiplying it by the ambient group describes every
-nonambient automorphism.
+nonambient automorphism.\uses{lem:isotopy,lem:frobenius}
 \end{proof}
 
 The exceptional symmetries can be displayed directly. At $q=5$,
@@ -1300,7 +1314,7 @@ $\{(3,2),(3,4)\}$ to $\{(4,3),(3,4)\}$ and fixes the vertical trace
 $\{(2,3),(2,4)\}$. The latter image is vertical and the former is not,
 so this map fails to preserve the geometric centre classes and is nonambient.
 
-At $q=8$, encode $\F_8=\F_2[a]/(a^3+a+1)$ by binary coefficient
+\ReaderScope{passage:exceptional}{Exceptional symmetry at order eight}At $q=8$, encode $\F_8=\F_2[a]/(a^3+a+1)$ by binary coefficient
 integers. Number the legal pairs lexicographically from $0$ to $29$.
 The certificate's exceptional representative is the involution $\tau$
 \[
@@ -1313,7 +1327,7 @@ with unlisted vertices fixed. It sends the tangent block
 $\{0,1,2,3,4\}$ to $\{0,1,6,9,21\}$, which is not a tangent trace.
 Its images of the four geometric parallel classes give the other
 resolution. Since it is an involution, it exchanges the two resolutions;
-they share no blocks. The bundle checks this permutation on every edge.
+they share no blocks. The bundle checks this permutation on every edge.\ReaderScopeEnd
 
 \begin{corollary}[Exceptional group types]\label{cor:exceptional-groups}\coverage{absent}\uses{prop:boundary,prop:normal}\evidence{boundary,exceptional_groups}
 For a frame $K$,
@@ -1350,7 +1364,7 @@ nonneighbour gives a central involution $\rho$. Since $H$ has trivial
 centre, $\rho$ is outside $H$,
 so $H\langle\rho\rangle\cong S_4\times C_2$ has the full order $48$.
 The permutation certificate checks the displayed relations, $|H|=24$
-and $\rho\notin H$ directly; the group identifications then follow as above.
+and $\rho\notin H$ directly; the group identifications then follow as above.\uses{prop:boundary}
 \end{proof}
 
 Under these direct-product identifications, the action on the two
@@ -1376,7 +1390,7 @@ At $q=8$ the two-resolution orbit is exactly the obstruction to extending
 all graph automorphisms semilinearly.
 
 \section{Scope, a stronger complex, and open problems}
-\label{sec:remarks}
+\label{sec:remarks}\ReaderCites{BrunoMella}
 
 The theorem reconstructs the four classes of tangent traces and proves that
 all graph automorphisms are ambient.  It does not say that the binary graph
@@ -1459,7 +1473,7 @@ extend semilinearly.
 
 
 \appendix
-\section{Verification and reproducibility}\label{sec:verification}
+\section{Verification and reproducibility}\label{sec:verification}\ReaderCites{CensusArtifact}
 
 The stable-range results have written proofs and use no finite census.
 No theorem in this paper is claimed to be Lean-formalized. The small-order

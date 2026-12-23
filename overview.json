@@ -1,0 +1,59 @@
+{
+ "context": "Fix four points of a projective plane, no three on a line. Take every other point that can be added without putting three on a line, and connect two of these when they cannot both be added. Then forget the plane and keep only the graph. Can the plane be found again? Over a field with at least nine elements it can: every symmetry of the graph comes from exactly one symmetry of the plane that keeps the four points as a set. The difficulty is that an edge no longer says which [tangent line](term:tangent-trace) caused it.",
+ "figure": {
+  "title": "Which of the four labels are only renamed?",
+  "text": "Over the field with 13 elements each legal point has a word of four labels, one for each of the four fixed points. Raise both coordinates to a power that permutes the nonzero elements. With only three fixed points such a map [is a symmetry of the graph](result:thm:triangle). Predict what happens with four, then select each position in turn and compare the labels before and after."
+ },
+ "results": [
+  [
+   "thm:main",
+   "Every field with at least nine elements, finite or infinite."
+  ],
+  [
+   "cor:reconstruction",
+   "Two graphs, possibly over different fields. The first field has at least nine elements, the second can be any field."
+  ]
+ ],
+ "matters": [
+  "The proof can be run as an algorithm. Given only a graph and a finite field with at least nine elements, it either [rejects the graph or returns coordinates](result:thm:recognition), and anyone can check these coordinates pair by pair.",
+  "The bound nine is the best uniform one. A complete computer count settles the orders 5, 7 and 8. The statement holds at 7 and [fails at 5 and 8](result:prop:boundary). There the four [centre classes](term:centre-class) are not the only way to sort the edges into four classes of disjoint cliques. A second way exists, and an extra symmetry of the graph exchanges the two.",
+  "Four points are needed for a uniform statement. With two points the graph [is the same for every plane of a given order](result:thm:rook), and with three it can have [symmetries that respect multiplication but not addition](result:thm:triangle)."
+ ],
+ "terms": {
+  "tangent-trace": {
+   "title": "Tangent trace",
+   "text": "A tangent is a line that meets the four fixed points in exactly one point, its centre. The points on it that can be added to the four without putting three on a line form its trace. They are called legal points. Any two of them conflict, because together with the centre they are three points on a line. So a trace is a set of vertices that are all joined to each other. Over a field with \\(q\\) elements it has \\(q-3\\) of them.",
+   "pictures": [
+    {
+     "image": "terms/tangent-trace.svg",
+     "title": "One tangent and its trace",
+     "alt": "Four square points joined in pairs by six grey lines. A blue line passes through the left square, named t, and crosses three of the grey lines at open circles. Filled blue dots mark other points of the blue line.",
+     "caption": "Squares are the four fixed points and grey lines their six secants. Filled dots on the tangent through \\(t\\) are legal points. Open circles lie on secants, so they are not legal."
+    }
+   ],
+   "more": {
+    "text": "Arcs in projective planes on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Arc_(projective_geometry)"
+   }
+  },
+  "centre-class": {
+   "title": "Centre class",
+   "text": "All tangent traces with the same centre. They do not overlap, and together they contain every legal point. The four fixed points therefore give four ways to divide the vertices of the graph into traces. The proof finds these four divisions from the edges alone.",
+   "pictures": [],
+   "more": {
+    "text": "Pencils of lines on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pencil_(geometry)"
+   }
+  }
+ },
+ "related": [
+  {
+   "paper": "m0n-forgetful-rigidity",
+   "relation": "The same legal points are the configurations of five points on a line. There all five ways to forget a point give edges. Here only four of them do."
+  },
+  {
+   "paper": "punctured-conic-reconstruction",
+   "relation": "There a conic with two points missing is recovered from which chords meet in a common point. As here, the proof makes two coordinate systems agree."
+  }
+ ]
+}

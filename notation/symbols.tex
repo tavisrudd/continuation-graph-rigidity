@@ -1,0 +1,1463 @@
+% Scoped symbol definitions for "Reconstructing Projective Frames from Their Continuation Graphs".
+
+% --- Abstract ---
+\ReaderSymbol{paper-start}{\PG}
+  {Projective plane}{Point-line geometry}
+  {$\PG(2,F)$ is the projective plane over the field $F$. Its points are the lines through the origin in $F^3$.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{paper-start}{F}
+  {Base field}{Field, finite or infinite}
+  {The field over which the projective plane is taken. The main theorem asks for at least nine elements.}
+  {}
+  {thm:main}
+\ReaderSymbol{paper-start}{q}
+  {Field order}{Prime power}
+  {The number of elements of the finite field.}
+  {}
+  {thm:main}
+\ReaderSymbol{paper-start}{n}
+  {Number of vertices}{Positive integer}
+  {The number of vertices of the input graph.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{paper-start}{O}
+  {Growth bound}{Asymptotic notation}
+  {$O(n^2)$ means at most a constant multiple of $n^2$, with a constant that does not depend on the input.}
+  {}
+  {thm:recognition}
+
+% --- Section 1 ---
+\ReaderUse{sec:introduction}{paper-start}{\PG}
+\ReaderUse{sec:introduction}{paper-start}{F}
+\ReaderUse{sec:introduction}{paper-start}{q}
+\ReaderSymbol{sec:introduction}{K}
+  {Arc}{Set of points}
+  {A set of points with no three collinear. In the main results it has four points and is called a projective frame.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{G_K}
+  {Continuation graph}{Simple graph}
+  {Its vertices are the points that can be added to $K$ without creating three collinear points. Two are joined when they cannot both be added.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{t}
+  {Centre}{Point of $K$}
+  {The one point of $K$ on a tangent line.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{\F_q}
+  {Finite field}{Field}
+  {The field with the number of elements shown in the subscript.}
+  {}
+  {sec:introduction}
+\ReaderAlias{sec:introduction}{\F_q}{\F_{13}}
+\ReaderSymbol{sec:introduction}{\PGammaL}
+  {Semilinear collineation group}{Group}
+  {$\PGammaL(3,F)$ consists of the maps of $\PG(2,F)$ induced by invertible linear maps combined with field automorphisms.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{F'}
+  {Second field}{Field}
+  {The field of the plane that contains the second frame. It is allowed to be any field.}
+  {}
+  {cor:reconstruction}
+\ReaderSymbol{sec:introduction}{J}
+  {Second frame}{Projective frame in $\PG(2,F')$}
+  {Four points with no three collinear in the plane over the second field.}
+  {}
+  {cor:reconstruction}
+\ReaderSymbol{sec:introduction}{G_J}
+  {Second continuation graph}{Simple graph}
+  {The continuation graph of the frame $J$.}
+  {}
+  {cor:reconstruction}
+\ReaderSymbol{sec:introduction}{f}
+  {Graph isomorphism}{Bijection $V_K\to V_J$}
+  {An isomorphism from the first continuation graph to the second.}
+  {}
+  {cor:reconstruction}
+\ReaderSymbol{sec:introduction}{\Aut}
+  {Automorphism group}{Group}
+  {The group of structure-preserving permutations, of a graph or of a field according to its argument.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{\Stab_{\PGammaL(3,F)}}
+  {Setwise stabilizer}{Subgroup of $\PGammaL(3,F)$}
+  {The semilinear collineations that carry the set $K$ to itself, possibly permuting its points.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{S_4}
+  {Symmetric group}{Group of order $24$}
+  {All permutations of four objects, here the four points of the frame.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{p}
+  {Characteristic}{Prime}
+  {The prime in $q=p^e$.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{e}
+  {Field degree}{Positive integer}
+  {The exponent in $q=p^e$. It is also the order of $\Aut(\F_q)$.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{x}
+  {First coordinate}{Element of $F\setminus\{0,1\}$}
+  {The first coordinate of a legal point when the frame is normalized.}
+  {}
+  {prop:normal}
+\ReaderSymbol{sec:introduction}{y}
+  {Second coordinate}{Element of $F\setminus\{0,1\}$}
+  {The second coordinate of a legal point when the frame is normalized. It differs from $x$.}
+  {}
+  {prop:normal}
+\ReaderSymbol{sec:introduction}{Q}
+  {Alphabet size}{Integer $q-2$}
+  {The number of symbols available in each position of the code.}
+  {}
+  {cor:code-extension}
+\ReaderSymbol{sec:introduction}{D_F}
+  {Punctured alphabet}{Subset of $F$}
+  {The field without $0$ and $1$.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:introduction}{k}
+  {Arc size}{Positive integer}
+  {The number of points of the arc in the general estimates.}
+  {}
+  {sec:def}
+\ReaderSymbol{passage:real}{f}
+  {Real injection}{Map $\mathbb R\to\mathbb R$}
+  {A multiplicative injection for which $x\mapsto f(x+1)-1$ is also multiplicative. The cited lemma shows that it is the identity.}
+  {}
+  {passage:real}
+\ReaderSymbol{passage:real}{\mathbb{R}}
+  {Real numbers}{Field}
+  {The field over which the cited theorem and lemma are stated.}
+  {}
+  {passage:real}
+\ReaderSymbol{passage:real}{x}
+  {Real variable}{Real number}
+  {The argument of $f$ and of the translated map $x\mapsto f(x+1)-1$.}
+  {}
+  {passage:real}
+\ReaderSymbol{passage:real}{n}
+  {Projective dimension}{Positive integer}
+  {The dimension of the real projective space in the cited theorem. The plane is the case $n=2$.}
+  {}
+  {passage:real}
+
+% --- Section 2 ---
+\ReaderUse{sec:def}{sec:introduction}{\PG}
+\ReaderUse{sec:def}{sec:introduction}{F}
+\ReaderUse{sec:def}{sec:introduction}{D_F}
+\ReaderUse{sec:def}{sec:introduction}{k}
+\ReaderSymbol{sec:def}{\Pi}
+  {Projective plane}{Incidence structure}
+  {The pair of the point set $P$ and the line set $\mathcal L$. It is finite of order $q$, or the plane over a field.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{P}
+  {Point set}{Set}
+  {All points of the plane.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{\mathcal L}
+  {Line set}{Set}
+  {All lines of the plane.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{q}
+  {Order of the plane}{Positive integer}
+  {In a finite plane every line has $q+1$ points. The plane $\PG(2,q)$ has order $q$.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{K}
+  {Arc}{Subset of $P$ of size $k$}
+  {A set of $k$ points of the plane with no three collinear.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{V_K}
+  {Legal continuation points}{Subset of $P\setminus K$}
+  {The points that can be added to $K$ so that still no three points are collinear.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{x}
+  {Legal point}{Element of $V_K$}
+  {A vertex of the continuation graph.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{y}
+  {Legal point}{Element of $V_K$}
+  {A second vertex of the continuation graph, distinct from $x$.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{G}
+  {Simple graph}{Graph}
+  {Any simple graph, in the notation for neighbourhoods.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{v}
+  {Vertex}{Vertex of $G$}
+  {The vertex whose neighbours are collected.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{N_G}
+  {Open neighbourhood}{Set of vertices}
+  {$N_G(v)$ is the set of vertices adjacent to $v$. It does not contain $v$.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{G_K}
+  {Continuation graph}{Simple graph on $V_K$}
+  {Two legal points are joined when the line through them contains one point of $K$.}
+  {}
+  {eq:conflict}
+\ReaderSymbol{sec:def}{\sim_K}
+  {Adjacency}{Relation on $V_K$}
+  {$x\sim_K y$ says that the line through $x$ and $y$ contains one point of $K$.}
+  {}
+  {eq:conflict}
+\ReaderSymbol{sec:def}{t}
+  {Centre}{Point of $K$}
+  {A point of the arc. It is the centre of the tangent lines through it.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{u}
+  {Second centre}{Point of $K$}
+  {A point of the arc other than $t$.}
+  {}
+  {proof-prop:intersection}
+\ReaderSymbol{sec:def}{\Sigma_t}
+  {Tangents at a centre}{Set of lines}
+  {The lines through $t$ that contain no other point of $K$.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:def}{S_x}
+  {Tangent symbols of a point}{Set of $k$ lines}
+  {The lines that join the legal point in the subscript to the points of $K$.}
+  {}
+  {sec:def}
+\ReaderAlias{sec:def}{S_x}{S_y}
+\ReaderSymbol{sec:def}{\cH_K}
+  {Tangent hypergraph}{$k$-uniform linear hypergraph}
+  {Its vertices are the tangent lines and its hyperedges are the sets $S_x$ for legal $x$.}
+  {}
+  {prop:intersection}
+\ReaderSymbol{sec:def}{\Omega_F}
+  {Legal pairs}{Subset of $D_F^2$}
+  {The pairs of distinct elements of $D_F$. They are the legal points of the normalized frame.}
+  {}
+  {prop:normal}
+\ReaderUse{prop:normal}{sec:introduction}{x}
+\ReaderUse{prop:normal}{sec:introduction}{y}
+\ReaderUse{proof-prop:normal}{sec:introduction}{x}
+\ReaderUse{proof-prop:normal}{sec:introduction}{y}
+\ReaderSymbol{proof-prop:normal}{X}
+  {First homogeneous coordinate}{Coordinate on $\PG(2,F)$}
+  {The first entry of $(X:Y:Z)$. It equals $x$ when $Z=1$.}
+  {}
+  {proof-prop:normal}
+\ReaderSymbol{proof-prop:normal}{Y}
+  {Second homogeneous coordinate}{Coordinate on $\PG(2,F)$}
+  {The second entry of $(X:Y:Z)$. It equals $y$ when $Z=1$.}
+  {}
+  {proof-prop:normal}
+\ReaderSymbol{proof-prop:normal}{Z}
+  {Third homogeneous coordinate}{Coordinate on $\PG(2,F)$}
+  {The third entry of $(X:Y:Z)$. It is set to $1$ on the legal points.}
+  {}
+  {proof-prop:normal}
+
+% --- Section 3 ---
+\ReaderUse{sec:traces}{sec:introduction}{\PG}
+\ReaderUse{sec:traces}{sec:introduction}{F}
+\ReaderUse{sec:traces}{sec:def}{V_K}
+\ReaderUse{sec:traces}{sec:def}{G_K}
+\ReaderSymbol{sec:traces}{\ell}
+  {Tangent line}{Line}
+  {A line that contains exactly one point of $K$.}
+  {}
+  {sec:traces}
+\ReaderSymbol{sec:traces}{B_\ell}
+  {Tangent trace}{Clique of $G_K$}
+  {The legal points on the tangent line $\ell$.}
+  {}
+  {sec:traces}
+\ReaderSymbol{lem:frame-clique}{K}
+  {Projective frame}{Four points of $\PG(2,F)$}
+  {Four points of the plane with no three collinear.}
+  {}
+  {lem:frame-clique}
+\ReaderSymbol{lem:frame-clique}{\F_7}
+  {Field with seven elements}{Field}
+  {The field over which the bound five is attained.}
+  {}
+  {lem:frame-clique}
+\ReaderUse{proof-lem:frame-clique}{lem:frame-clique}{K}
+\ReaderUse{proof-lem:frame-clique}{lem:frame-clique}{\F_7}
+\ReaderSymbol{proof-lem:frame-clique}{C}
+  {Clique}{Set of pairwise adjacent legal points}
+  {A clique that lies in no single tangent trace. The proof bounds its size by five.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{\ell}
+  {Tangent with three clique points}{Line}
+  {A tangent that contains three points of $C$. It is sent to infinity.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{t}
+  {Centre of the tangent}{Point of $K$}
+  {The point of the frame on $\ell$. After the normalization it is a direction.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{u}
+  {First affine centre}{Point of $K$}
+  {The frame point placed at $(0,0)$.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{v}
+  {Second affine centre}{Point of $K$}
+  {The frame point placed at $(1,0)$.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{w}
+  {Third affine centre}{Point of $K$}
+  {The frame point placed at $(0,1)$.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{P}
+  {Fixed outside point}{Point of $C$ off $\ell$}
+  {The clique point $(a,b)$ with which the other outside points are compared.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{a}
+  {First coordinate of the outside point}{Nonzero element of $F$}
+  {The first affine coordinate of the outside point $P$.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{b}
+  {Second coordinate of the outside point}{Nonzero element of $F$}
+  {The second affine coordinate of the outside point $P$.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{c}
+  {Third barycentric coordinate}{Nonzero element of $F$}
+  {The element $1-a-b$. It is nonzero because $P$ avoids the side $vw$.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{Q}
+  {Outside clique point}{Point of $C$ off $\ell$}
+  {Any clique point off $\ell$, with its assignment $\pi_Q$.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{\pi_Q}
+  {Assignment}{Permutation of $\{u,v,w\}$}
+  {It sends a centre $r$ to the centre seen from $P$ in the direction in which the point in the subscript sees $r$.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderAlias{proof-lem:frame-clique}{\pi_Q}{\pi_R}
+\ReaderSymbol{proof-lem:frame-clique}{S_{\{u,v,w\}}}
+  {Permutations of the affine centres}{Group of order $6$}
+  {The symmetric group on the three frame points off $\ell$.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{r}
+  {Affine centre}{One of $u,v,w$}
+  {A centre in the definition of $\pi_Q$. In a transposition it is one of the two centres exchanged.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{proof-lem:frame-clique}{s}
+  {Second exchanged centre}{One of $u,v,w$}
+  {The other centre exchanged by a transposition.}
+  {}
+  {proof-lem:frame-clique}
+\ReaderSymbol{passage:cycles}{R}
+  {First three-cycle candidate}{Point of the affine plane}
+  {The point $(c,a)$, the only possible point with assignment $(u\ v\ w)$.}
+  {}
+  {passage:cycles}
+\ReaderSymbol{passage:cycles}{S}
+  {Second three-cycle candidate}{Point of the affine plane}
+  {The point $(b,c)$, the only possible point with the inverse assignment.}
+  {}
+  {passage:cycles}
+\ReaderSymbol{passage:cycles}{h}
+  {First candidate coordinate}{Element of $F$}
+  {An unknown that the direction equations show to be $c$.}
+  {}
+  {passage:cycles}
+\ReaderSymbol{passage:cycles}{j}
+  {Second candidate coordinate}{Element of $F$}
+  {An unknown that the direction equations show to be $a$.}
+  {}
+  {passage:cycles}
+
+% --- Section 4 ---
+\ReaderUse{sec:centres}{sec:introduction}{\PG}
+\ReaderUse{sec:centres}{sec:introduction}{F}
+\ReaderUse{sec:centres}{lem:frame-clique}{K}
+\ReaderSymbol{sec:centres}{D_K}
+  {Disjointness graph}{Simple graph}
+  {Its vertices are the recovered tangent traces. Two are joined when they have no legal point in common.}
+  {}
+  {sec:centres}
+\ReaderSymbol{lem:centre-seeds}{\mathcal P}
+  {Centre class}{Set of tangent traces}
+  {All tangent traces whose lines pass through one frame point.}
+  {}
+  {lem:centre-seeds}
+\ReaderSymbol{lem:centre-seeds}{A}
+  {Tangent trace}{Vertex of $D_K$}
+  {One end of the edge $AB$ from which a centre class is recovered.}
+  {}
+  {lem:centre-seeds}
+\ReaderSymbol{lem:centre-seeds}{B}
+  {Tangent trace}{Vertex of $D_K$}
+  {The other end of the edge $AB$.}
+  {}
+  {lem:centre-seeds}
+\ReaderSymbol{lem:centre-seeds}{N_{D_K}}
+  {Neighbourhood among traces}{Set of traces}
+  {$N_{D_K}(A)$ is the set of recovered traces disjoint from $A$.}
+  {}
+  {lem:centre-seeds}
+\ReaderUse{proof-lem:centre-seeds}{lem:centre-seeds}{\mathcal P}
+\ReaderSymbol{proof-lem:centre-seeds}{A}
+  {Tangent trace}{Vertex of $D_K$}
+  {A trace with centre $t$. In the clique bound it is a trace of the mixed clique.}
+  {}
+  {proof-lem:centre-seeds}
+\ReaderSymbol{proof-lem:centre-seeds}{B}
+  {Trace in another class}{Vertex of $D_K$}
+  {A trace of the mixed clique whose centre class differs from that of $A$.}
+  {}
+  {proof-lem:centre-seeds}
+\ReaderSymbol{proof-lem:centre-seeds}{t}
+  {Centre of the first trace}{Point of $K$}
+  {The frame point on the line of the trace $A$.}
+  {}
+  {proof-lem:centre-seeds}
+\ReaderSymbol{proof-lem:centre-seeds}{u}
+  {Another centre}{Point of $K$}
+  {A frame point different from $t$.}
+  {}
+  {proof-lem:centre-seeds}
+
+% --- Section 5 ---
+\ReaderUse{sec:frame}{sec:introduction}{\PG}
+\ReaderUse{sec:frame}{sec:introduction}{F}
+\ReaderUse{sec:frame}{sec:introduction}{F'}
+\ReaderUse{sec:frame}{sec:introduction}{\Aut}
+\ReaderUse{sec:frame}{sec:introduction}{\F_q}
+\ReaderUse{sec:frame}{sec:introduction}{q}
+\ReaderUse{sec:frame}{sec:introduction}{p}
+\ReaderUse{sec:frame}{sec:introduction}{e}
+\ReaderUse{sec:frame}{sec:introduction}{S_4}
+\ReaderAlias{sec:frame}{\F_q}{\F_{p^e}}
+\ReaderUse{sec:frame}{sec:def}{G_K}
+\ReaderSymbol{sec:frame}{D}
+  {Alphabet}{Subset of $F$}
+  {The field $F$ without $0$ and $1$. Its elements label the traces in each of the four classes.}
+  {}
+  {sec:frame}
+\ReaderSymbol{sec:frame}{D'}
+  {Second alphabet}{Subset of $F'$}
+  {The field $F'$ without $0$ and $1$.}
+  {}
+  {sec:frame}
+\ReaderAlias{sec:frame}{D'}{D_{F'}}
+\ReaderAlias{sec:frame}{D}{D_F}
+\ReaderSymbol{sec:frame}{K}
+  {Normalized frame}{Four points of $\PG(2,F)$}
+  {The three coordinate points and $(1:1:1)$.}
+  {}
+  {sec:frame}
+\ReaderSymbol{sec:frame}{J}
+  {Second normalized frame}{Four points of $\PG(2,F')$}
+  {The three coordinate points and $(1:1:1)$ over $F'$.}
+  {}
+  {sec:frame}
+\ReaderSymbol{sec:frame}{G_J}
+  {Second continuation graph}{Simple graph}
+  {The continuation graph of the frame $J$.}
+  {}
+  {sec:frame}
+\ReaderSymbol{sec:frame}{f}
+  {Graph isomorphism}{Map $G_K\to G_J$}
+  {An isomorphism that carries each of the four coordinate partitions to the one in the same position.}
+  {}
+  {sec:frame}
+\ReaderSymbol{sec:frame}{\alpha}
+  {Relabelling of the first position}{Bijection $D\to D'$}
+  {Sends the value of $x$ at a vertex to the first coordinate of its image.}
+  {}
+  {sec:frame}
+\ReaderSymbol{sec:frame}{\beta}
+  {Relabelling of the second position}{Bijection $D\to D'$}
+  {Sends the value of $y$ at a vertex to the second coordinate of its image.}
+  {}
+  {sec:frame}
+\ReaderSymbol{sec:frame}{\gamma}
+  {Relabelling of the quotient}{Bijection $D\to D'$}
+  {Sends the value of $x/y$ at a vertex to the same quotient at its image.}
+  {}
+  {eq:mult}
+\ReaderSymbol{sec:frame}{\delta}
+  {Relabelling of the translated quotient}{Bijection $D\to D'$}
+  {Sends the value of $(x-1)/(y-1)$ at a vertex to the same quotient at its image.}
+  {}
+  {eq:shift}
+\ReaderSymbol{sec:frame}{x}
+  {First coordinate}{Element of $D$}
+  {The first coordinate of a vertex, which labels its trace in the first class.}
+  {}
+  {sec:frame}
+\ReaderSymbol{sec:frame}{y}
+  {Second coordinate}{Element of $D$}
+  {The second coordinate of a vertex, different from $x$. It labels the trace in the second class.}
+  {}
+  {sec:frame}
+\ReaderSymbol{lem:isotopy}{\chi}
+  {Multiplicative isomorphism}{Map $F^\times\to F'^\times$}
+  {The single group isomorphism to which all three relabellings extend.}
+  {}
+  {lem:isotopy}
+\ReaderSymbol{lem:isotopy}{F^\times}
+  {Multiplicative group}{Abelian group}
+  {The nonzero elements of $F$ under multiplication.}
+  {}
+  {lem:isotopy}
+\ReaderSymbol{lem:isotopy}{F'^\times}
+  {Second multiplicative group}{Abelian group}
+  {The nonzero elements of $F'$ under multiplication.}
+  {}
+  {lem:isotopy}
+\ReaderUse{proof-lem:isotopy}{lem:isotopy}{F^\times}
+\ReaderUse{proof-lem:isotopy}{lem:isotopy}{F'^\times}
+\ReaderSymbol{proof-lem:isotopy}{h}
+  {Common relabelling}{Bijection $D\to D'$}
+  {The map $\alpha=\beta$, once the missing diagonal has forced the two to agree.}
+  {}
+  {proof-lem:isotopy}
+\ReaderSymbol{proof-lem:isotopy}{r}
+  {Quotient}{Element of $F^\times$}
+  {The ratio $x/y$, so that $x=ry$. It is also a general argument of $\gamma$.}
+  {}
+  {proof-lem:isotopy}
+\ReaderSymbol{proof-lem:isotopy}{s}
+  {Second factor}{Element of $F^\times$}
+  {A further argument of $\gamma$ in the test that $\gamma$ is multiplicative.}
+  {}
+  {proof-lem:isotopy}
+\ReaderSymbol{proof-lem:isotopy}{A}
+  {Constant ratio}{Element of $F'^\times$}
+  {The constant value of $h(x)/\gamma(x)$. The proof shows that it is $1$.}
+  {}
+  {proof-lem:isotopy}
+\ReaderUse{proof-lem:frobenius}{lem:isotopy}{\chi}
+\ReaderUse{proof-lem:frobenius}{lem:isotopy}{F^\times}
+\ReaderUse{proof-lem:frobenius}{lem:isotopy}{F'^\times}
+\ReaderSymbol{proof-lem:frobenius}{\eta}
+  {Translated relabelling}{Bijection $D\to D'$}
+  {The map $z\mapsto1-\chi(1-z)$.}
+  {}
+  {proof-lem:frobenius}
+\ReaderSymbol{proof-lem:frobenius}{\lambda}
+  {Second multiplicative isomorphism}{Map $F^\times\to F'^\times$}
+  {The group isomorphism that extends $\eta=\delta$. The proof shows that it equals $\chi$.}
+  {}
+  {proof-lem:frobenius}
+\ReaderSymbol{proof-lem:frobenius}{z}
+  {Translated first coordinate}{Element of $F$}
+  {The element $1-x$. In the last step it is $b/(a+b)$.}
+  {}
+  {proof-lem:frobenius}
+\ReaderSymbol{proof-lem:frobenius}{w}
+  {Second translated element}{Element of $D$}
+  {First the element $1-y$, then the special value $-z/(1-z)$.}
+  {}
+  {proof-lem:frobenius}
+\ReaderSymbol{proof-lem:frobenius}{x}
+  {Field element}{Element of $F$}
+  {The first coordinate, written $1-z$. In $x^2=1$ it is an unknown.}
+  {}
+  {proof-lem:frobenius}
+\ReaderSymbol{proof-lem:frobenius}{a}
+  {Summand}{Element of $F$}
+  {The first of two elements on which additivity is tested.}
+  {}
+  {proof-lem:frobenius}
+\ReaderSymbol{proof-lem:frobenius}{b}
+  {Summand}{Element of $F$}
+  {The second of two elements on which additivity is tested.}
+  {}
+  {proof-lem:frobenius}
+\ReaderSymbol{cor:four-pencils}{K}
+  {Projective frame}{Four points of $\PG(2,F)$}
+  {A frame in the first plane, with its points numbered.}
+  {}
+  {cor:four-pencils}
+\ReaderSymbol{cor:four-pencils}{J}
+  {Second projective frame}{Four points of $\PG(2,F')$}
+  {A frame in the second plane, with its points numbered.}
+  {}
+  {cor:four-pencils}
+\ReaderSymbol{cor:four-pencils}{k_i}
+  {Point of the first frame}{Point of $K$}
+  {The frame point with the index shown.}
+  {}
+  {cor:four-pencils}
+\ReaderAlias{cor:four-pencils}{k_i}{k_1}
+\ReaderAlias{cor:four-pencils}{k_i}{k_4}
+\ReaderSymbol{cor:four-pencils}{j_i}
+  {Point of the second frame}{Point of $J$}
+  {The frame point with the index shown.}
+  {}
+  {cor:four-pencils}
+\ReaderAlias{cor:four-pencils}{j_i}{j_1}
+\ReaderAlias{cor:four-pencils}{j_i}{j_4}
+\ReaderSymbol{cor:four-pencils}{i}
+  {Frame index}{Integer from $1$ to $4$}
+  {Numbers the points of both frames and their classes of traces.}
+  {}
+  {cor:four-pencils}
+\ReaderSymbol{cor:four-pencils}{V_K}
+  {Legal points of the first frame}{Set of points}
+  {The points that can be added to $K$ without creating three collinear points.}
+  {}
+  {sec:def}
+\ReaderSymbol{cor:four-pencils}{V_J}
+  {Legal points of the second frame}{Set of points}
+  {The points that can be added to $J$ without creating three collinear points.}
+  {}
+  {cor:four-pencils}
+\ReaderSymbol{cor:four-pencils}{f}
+  {Trace-preserving bijection}{Map $V_K\to V_J$}
+  {A bijection that carries every trace with centre $k_i$ onto a trace with centre $j_i$, for each $i$.}
+  {}
+  {cor:four-pencils}
+\ReaderUse{proof-cor:four-pencils}{cor:four-pencils}{J}
+\ReaderUse{proof-cor:four-pencils}{cor:four-pencils}{k_i}
+\ReaderUse{proof-cor:four-pencils}{cor:four-pencils}{j_i}
+\ReaderUse{proof-cor:four-pencils}{cor:four-pencils}{i}
+\ReaderUse{proof-cor:four-pencils}{cor:four-pencils}{f}
+\ReaderSymbol{proof-cor:four-pencils}{\chi}
+  {Field isomorphism}{Map $F\to F'$}
+  {The one field isomorphism that gives all four relabellings.}
+  {}
+  {proof-cor:four-pencils}
+\ReaderSymbol{proof-cor:four-pencils}{x}
+  {First coordinate}{Element of $F$}
+  {For a legal point, an element of $D$, the label of its trace in the first class. In $(x:y:z)$ it is the first homogeneous coordinate and can be any element.}
+  {}
+  {proof-cor:four-pencils}
+\ReaderSymbol{proof-cor:four-pencils}{y}
+  {Second coordinate}{Element of $F$}
+  {For a legal point, an element of $D$ different from $x$, the label of its trace in the second class. In $(x:y:z)$ it is the second homogeneous coordinate and can be any element.}
+  {}
+  {proof-cor:four-pencils}
+\ReaderSymbol{proof-cor:four-pencils}{z}
+  {Third homogeneous coordinate}{Element of $F$}
+  {The last entry of $(x:y:z)$, a point of the first plane.}
+  {}
+  {proof-cor:four-pencils}
+\ReaderSymbol{proof-cor:four-pencils}{g}
+  {Semilinear bijection}{Map $\PG(2,F)\to\PG(2,F')$}
+  {A semilinear bijection that induces $f$.}
+  {}
+  {proof-cor:four-pencils}
+\ReaderSymbol{proof-cor:four-pencils}{g'}
+  {Second semilinear bijection}{Map $\PG(2,F)\to\PG(2,F')$}
+  {Another semilinear bijection that induces $f$. The proof shows that it equals $g$.}
+  {}
+  {proof-cor:four-pencils}
+\ReaderSymbol{proof-thm:main}{\PGL}
+  {Projective linear group}{Group}
+  {$\PGL(3,F)$ consists of the maps of $\PG(2,F)$ induced by invertible linear maps.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{proof-thm:main}{C_e}
+  {Cyclic group}{Group of order $e$}
+  {The automorphism group of the field with $p^e$ elements, generated by the Frobenius map.}
+  {}
+  {proof-thm:main}
+\ReaderUse{proof-cor:reconstruction}{sec:introduction}{K}
+\ReaderUse{proof-cor:reconstruction}{sec:introduction}{J}
+\ReaderUse{proof-cor:reconstruction}{sec:introduction}{f}
+\ReaderSymbol{proof-cor:reconstruction}{q'}
+  {Order of the second field}{Prime power}
+  {The number of elements of $F'$ when it is finite.}
+  {}
+  {proof-cor:reconstruction}
+\ReaderSymbol{proof-cor:reconstruction}{V}
+  {Vertex set}{Set}
+  {$V(G)$ is the set of vertices of the graph $G$.}
+  {}
+  {proof-cor:reconstruction}
+\ReaderSymbol{cor:code-extension}{D}
+  {Alphabet}{Set of $q-2$ field elements}
+  {The field $\F_q$ without $0$ and $1$.}
+  {}
+  {cor:code-extension}
+\ReaderSymbol{cor:code-extension}{C_q}
+  {Coordinate code}{Subset of $D^4$}
+  {The four-coordinate words of all legal points.}
+  {}
+  {cor:code-extension}
+\ReaderSymbol{cor:code-extension}{\Stab_{\operatorname{Sym}(D)\wr S_4}}
+  {Stabilizer of the code}{Subgroup of the wreath product}
+  {The ambient Hamming isometries that carry the code to itself.}
+  {}
+  {cor:code-extension}
+\ReaderSymbol{cor:code-extension}{d_H}
+  {Hamming distance}{Metric on words}
+  {The number of positions in which two words differ.}
+  {}
+  {cor:code-extension}
+\ReaderSymbol{cor:code-extension}{C_e}
+  {Cyclic group}{Group of order $e$}
+  {The automorphism group of $\F_q$, generated by the Frobenius map.}
+  {}
+  {cor:code-extension}
+\ReaderSymbol{sec:frame}{Q}
+  {Alphabet size}{Integer $q-2$}
+  {The number of symbols available in each position of the code.}
+  {}
+  {cor:code-extension}
+\ReaderSymbol{passage:words}{a}
+  {First position}{Element of $D$}
+  {The first symbol $x$ of a word.}
+  {}
+  {passage:words}
+\ReaderSymbol{passage:words}{b}
+  {Second position}{Element of $D$}
+  {The second symbol $y$ of a word.}
+  {}
+  {passage:words}
+\ReaderSymbol{passage:words}{c}
+  {Third position}{Element of $D$}
+  {The third symbol $x/y$ of a word.}
+  {}
+  {passage:words}
+\ReaderSymbol{passage:words}{d}
+  {Fourth position}{Element of $D$}
+  {The fourth symbol $(x-1)/(y-1)$ of a word.}
+  {}
+  {passage:words}
+\ReaderSymbol{passage:words}{s_1}
+  {Frame transposition}{Map on words}
+  {The action on words of the projectivity that swaps the first two frame points.}
+  {}
+  {passage:words}
+\ReaderSymbol{passage:words}{s_2}
+  {Frame transposition}{Map on words}
+  {The action on words of the projectivity that swaps the second and third frame points.}
+  {}
+  {passage:words}
+\ReaderSymbol{passage:words}{s_3}
+  {Frame transposition}{Map on words}
+  {The action on words of the projectivity that swaps the third and fourth frame points.}
+  {}
+  {passage:words}
+\ReaderSymbol{rem:small-order}{K_6}
+  {Complete graph}{Graph}
+  {The graph in which every two of its vertices are joined. The subscript is the number of vertices.}
+  {}
+  {rem:small-order}
+\ReaderAlias{rem:small-order}{K_6}{K_2}
+
+% --- Section 6 ---
+\ReaderUse{sec:general-recovery}{sec:def}{k}
+\ReaderUse{sec:general-recovery}{sec:def}{K}
+\ReaderUse{sec:general-recovery}{sec:def}{G_K}
+\ReaderUse{sec:general-recovery}{sec:def}{q}
+\ReaderUse{sec:general-recovery}{sec:def}{V_K}
+\ReaderSymbol{sec:general-recovery}{D_K}
+  {Disjointness graph}{Simple graph}
+  {Its vertices are the recovered nonempty tangent traces. Two are joined when they have no legal point in common.}
+  {}
+  {sec:general-recovery}
+\ReaderSymbol{sec:general-recovery}{\Delta}
+  {Maximum degree}{Integer}
+  {The largest number of hyperedges through one vertex of the hypergraph. In the name weak $\Delta$-system it is not a number. There it names a family of sets whose pairwise intersections all have the same size.}
+  {}
+  {sec:general-recovery}
+\ReaderSymbol{sec:general-recovery}{h}
+  {Number of hyperedges}{Integer}
+  {The size of a non-star family of pairwise meeting hyperedges.}
+  {}
+  {sec:general-recovery}
+\ReaderSymbol{lem:clique}{C}
+  {Clique}{Set of pairwise adjacent vertices}
+  {A clique that is not contained in one tangent trace.}
+  {}
+  {lem:clique}
+\ReaderUse{proof-lem:clique}{lem:clique}{C}
+\ReaderSymbol{proof-lem:clique}{x}
+  {Fixed vertex}{Vertex in $C$}
+  {The vertex from which the other members of the clique are counted.}
+  {}
+  {proof-lem:clique}
+\ReaderSymbol{proof-lem:clique}{y}
+  {Clique vertex}{Vertex in $C_t$}
+  {A member of the clique whose edge to $x$ has centre $t$.}
+  {}
+  {proof-lem:clique}
+\ReaderSymbol{proof-lem:clique}{z}
+  {Vertex off the line}{Vertex in $C$}
+  {A member of the clique outside the line $xt$.}
+  {}
+  {proof-lem:clique}
+\ReaderSymbol{proof-lem:clique}{t}
+  {Centre}{Point of $K$}
+  {The selected centre of the edge $xy$.}
+  {}
+  {proof-lem:clique}
+\ReaderSymbol{proof-lem:clique}{u}
+  {Centre of the auxiliary edge}{Point of $K$}
+  {The selected centre of the edge $xz$.}
+  {}
+  {proof-lem:clique}
+\ReaderSymbol{proof-lem:clique}{C_t}
+  {Part of the clique}{Subset of $C\setminus\{x\}$}
+  {The members of the clique joined to $x$ along a tangent with centre $t$.}
+  {}
+  {proof-lem:clique}
+\ReaderSymbol{proof-lem:clique}{s_y}
+  {Centre of the third edge}{Point of $K$}
+  {The selected centre of the edge $zy$.}
+  {}
+  {proof-lem:clique}
+\ReaderSymbol{thm:traces}{J}
+  {Second arc}{Set of $k$ points}
+  {A $k$-arc in a plane whose order also satisfies the inequality of the theorem.}
+  {}
+  {thm:traces}
+\ReaderSymbol{thm:traces}{G_J}
+  {Second continuation graph}{Simple graph}
+  {The continuation graph of the arc $J$.}
+  {}
+  {thm:traces}
+\ReaderSymbol{thm:centres}{T}
+  {Tangents at a centre}{Integer $q+2-k$}
+  {The number of tangent lines through one point of the arc.}
+  {}
+  {thm:centres}
+\ReaderSymbol{thm:centres}{c}
+  {Secants avoiding two centres}{Integer $\binom{k-2}{2}$}
+  {The number of secants whose two arc points avoid two given centres.}
+  {}
+  {thm:centres}
+\ReaderSymbol{thm:centres}{t}
+  {Centre}{Point of $K$}
+  {The selected centre of the edge $xy$ in a tangent-incidence triple.}
+  {}
+  {thm:centres}
+\ReaderUse{thm:centres}{sec:def}{x}
+\ReaderUse{thm:centres}{sec:def}{y}
+\ReaderUse{proof-thm:centres}{thm:centres}{T}
+\ReaderUse{proof-thm:centres}{thm:centres}{c}
+\ReaderSymbol{proof-thm:centres}{t}
+  {Centre of the first trace}{Point of $K$}
+  {The arc point on the line of the trace $A$.}
+  {}
+  {proof-thm:centres}
+\ReaderSymbol{proof-thm:centres}{u}
+  {Another centre}{Point of $K$}
+  {An arc point different from $t$.}
+  {}
+  {proof-thm:centres}
+\ReaderSymbol{proof-thm:centres}{A}
+  {Tangent trace}{Vertex of $D_K$}
+  {A trace with centre $t$. It bounds how many traces of each other class can be disjoint from it.}
+  {}
+  {proof-thm:centres}
+\ReaderSymbol{proof-thm:centres}{B}
+  {Tangent trace}{Vertex of $D_K$}
+  {A trace from a different class than $A$.}
+  {}
+  {proof-thm:centres}
+
+% --- Section 7 ---
+\ReaderUse{sec:obstructions}{sec:introduction}{\PG}
+\ReaderUse{sec:obstructions}{sec:introduction}{p}
+\ReaderUse{sec:obstructions}{sec:introduction}{e}
+\ReaderUse{sec:obstructions}{sec:introduction}{\Aut}
+\ReaderUse{sec:obstructions}{sec:def}{q}
+\ReaderSymbol{sec:obstructions}{K_q}
+  {Complete graph}{Graph}
+  {The graph in which every two of its vertices are joined. The subscript is the number of vertices.}
+  {}
+  {prop:one-point}
+\ReaderAlias{sec:obstructions}{K_q}{K_4}
+\ReaderSymbol{prop:one-point}{K}
+  {One-point arc}{Set of one point}
+  {The arc $\{a\}$.}
+  {}
+  {prop:one-point}
+\ReaderSymbol{prop:one-point}{a}
+  {Point of the arc}{Point}
+  {The only point of the arc $K$.}
+  {}
+  {prop:one-point}
+\ReaderUse{prop:one-point}{sec:def}{G_K}
+\ReaderUse{proof-prop:one-point}{prop:one-point}{a}
+\ReaderSymbol{proof-prop:one-point}{\ell}
+  {Line through the point}{Line}
+  {One of the $q+1$ lines through $a$. Only its legal points are permuted.}
+  {}
+  {proof-prop:one-point}
+\ReaderSymbol{proof-prop:one-point}{x}
+  {Point on the line}{Point of $\ell$}
+  {Any point of $\ell$. The proof shows that the collineation fixes it.}
+  {}
+  {proof-prop:one-point}
+\ReaderSymbol{sec:obstructions}{a}
+  {First point of the arc}{Point}
+  {One of the two points of the arc $K=\{a,b\}$.}
+  {}
+  {thm:rook}
+\ReaderSymbol{sec:obstructions}{b}
+  {Second point of the arc}{Point}
+  {The other point of the arc $K=\{a,b\}$.}
+  {}
+  {thm:rook}
+\ReaderSymbol{thm:rook}{K}
+  {Two-point arc}{Set of two points}
+  {The arc $\{a,b\}$.}
+  {}
+  {thm:rook}
+\ReaderUse{thm:rook}{sec:def}{G_K}
+\ReaderSymbol{sec:obstructions}{\square}
+  {Cartesian product of graphs}{Graph operation}
+  {Pairs are joined when they agree in one entry and are adjacent in the other. For two complete graphs this is the rook graph.}
+  {}
+  {thm:rook}
+\ReaderSymbol{proof-thm:rook}{x}
+  {Legal point}{Point outside the line $ab$}
+  {A vertex of the continuation graph of two points.}
+  {}
+  {proof-thm:rook}
+\ReaderSymbol{sec:obstructions}{\Stab_{\PGammaL(3,q)}}
+  {Setwise stabilizer}{Subgroup of $\PGammaL(3,q)$}
+  {The semilinear collineations of $\PG(2,q)$ that carry the given set to itself.}
+  {}
+  {sec:obstructions}
+\ReaderSymbol{sec:obstructions}{A}
+  {First diagonal entry}{Nonzero field element}
+  {The entry that scales the first coordinate point.}
+  {}
+  {sec:obstructions}
+\ReaderSymbol{sec:obstructions}{B}
+  {Second diagonal entry}{Nonzero field element}
+  {The entry that scales the second coordinate point.}
+  {}
+  {sec:obstructions}
+\ReaderSymbol{sec:obstructions}{C}
+  {Third diagonal entry}{Nonzero field element}
+  {The last diagonal entry of the matrix.}
+  {}
+  {sec:obstructions}
+\ReaderSymbol{sec:obstructions}{u}
+  {Upper matrix entry}{Field element}
+  {The entry in the first row and third column. It may be zero.}
+  {}
+  {sec:obstructions}
+\ReaderSymbol{sec:obstructions}{v}
+  {Lower matrix entry}{Field element}
+  {The entry in the second row and third column. It may be zero.}
+  {}
+  {sec:obstructions}
+\ReaderSymbol{thm:triangle}{K}
+  {Triangle}{Three noncollinear points}
+  {A three-point arc, moved to the three coordinate points.}
+  {}
+  {thm:triangle}
+\ReaderSymbol{thm:triangle}{x}
+  {First coordinate}{Element of $\F_q^\times$}
+  {The first coordinate of the legal point $(x:y:1)$.}
+  {}
+  {thm:triangle}
+\ReaderAlias{thm:triangle}{x}{x'}
+\ReaderSymbol{thm:triangle}{y}
+  {Second coordinate}{Element of $\F_q^\times$}
+  {The second coordinate of the legal point $(x:y:1)$.}
+  {}
+  {thm:triangle}
+\ReaderAlias{thm:triangle}{y}{y'}
+\ReaderSymbol{sec:obstructions}{\F_q^\times}
+  {Multiplicative group}{Cyclic group of order $q-1$}
+  {The nonzero elements of $\F_q$ under multiplication.}
+  {}
+  {thm:triangle}
+\ReaderSymbol{thm:triangle}{\alpha}
+  {Multiplicative automorphism}{Automorphism of $\F_q^\times$}
+  {A permutation of the nonzero elements that respects products.}
+  {}
+  {thm:triangle}
+\ReaderUse{proof-thm:triangle}{thm:triangle}{x}
+\ReaderUse{proof-thm:triangle}{thm:triangle}{y}
+\ReaderUse{proof-thm:triangle}{thm:triangle}{\alpha}
+\ReaderSymbol{proof-thm:triangle}{\sigma}
+  {Field automorphism}{Automorphism of $\F_q$}
+  {The field part of a semilinear collineation that induces the graph automorphism.}
+  {}
+  {proof-thm:triangle}
+\ReaderSymbol{proof-thm:triangle}{A}
+  {First scale}{Element of $\F_q^\times$}
+  {The factor on the first coordinate. The proof shows that it is $1$.}
+  {}
+  {proof-thm:triangle}
+\ReaderSymbol{proof-thm:triangle}{B}
+  {Second scale}{Element of $\F_q^\times$}
+  {The factor on the second coordinate. The proof shows that it is $1$.}
+  {}
+  {proof-thm:triangle}
+\ReaderSymbol{sec:obstructions}{r}
+  {Frobenius exponent}{Integer with $0\le r<e$}
+  {The exponent in the field automorphism $x\mapsto x^{p^r}$.}
+  {}
+  {sec:obstructions}
+\ReaderSymbol{sec:obstructions}{C_2}
+  {Cyclic group}{Group of order $2$}
+  {The group with two elements. Its square acts here by sign changes of the coordinates.}
+  {}
+  {sec:obstructions}
+\ReaderSymbol{sec:obstructions}{\rtimes}
+  {Semidirect product}{Group operation}
+  {The first factor is normal and the second acts on it.}
+  {}
+  {sec:obstructions}
+\ReaderSymbol{sec:obstructions}{S_3}
+  {Symmetric group}{Group}
+  {All permutations of as many objects as the subscript says.}
+  {}
+  {sec:obstructions}
+\ReaderAlias{sec:obstructions}{S_3}{S_4}
+
+% --- Section 8 ---
+\ReaderUse{sec:algorithm}{sec:introduction}{\PG}
+\ReaderUse{sec:algorithm}{sec:introduction}{\F_q}
+\ReaderUse{sec:algorithm}{paper-start}{q}
+\ReaderUse{sec:algorithm}{paper-start}{O}
+\ReaderUse{sec:algorithm}{lem:frame-clique}{K}
+\ReaderAlias{sec:algorithm}{\F_q}{\F_5}
+\ReaderSymbol{sec:algorithm}{n}
+  {Number of vertices}{Positive integer}
+  {The number of vertices of the graph. For a frame graph it is $(q-2)(q-3)$.}
+  {}
+  {sec:algorithm}
+\ReaderSymbol{sec:algorithm}{d}
+  {Degree}{Integer}
+  {The number of neighbours of each vertex. For a frame graph it is $4(q-4)$.}
+  {}
+  {sec:algorithm}
+\ReaderSymbol{sec:algorithm}{\Theta}
+  {Exact growth order}{Asymptotic notation}
+  {Bounded above and below by constant multiples of the expression in brackets.}
+  {}
+  {sec:algorithm}
+\ReaderSymbol{sec:algorithm}{k}
+  {Uniformity}{Positive integer}
+  {The number of vertices in each hyperedge. Frame graphs have $k=4$.}
+  {}
+  {sec:algorithm}
+\ReaderSymbol{sec:algorithm}{N}
+  {Open neighbourhood}{Set of vertices}
+  {$N(v)$ is the set of vertices adjacent to $v$.}
+  {}
+  {sec:def}
+\ReaderSymbol{sec:algorithm}{V_K}
+  {Legal continuation points}{Vertex set}
+  {The vertices of the frame graph.}
+  {}
+  {sec:def}
+\ReaderSymbol{lem:seeds}{B}
+  {Tangent trace}{Set of $q-3$ vertices}
+  {The legal points on one tangent line.}
+  {}
+  {lem:seeds}
+\ReaderSymbol{lem:seeds}{Q}
+  {Seed}{Four vertices}
+  {Four vertices of the trace from which all the others are found.}
+  {}
+  {lem:seeds}
+\ReaderSymbol{lem:seeds}{v}
+  {Seed vertex}{Element of $Q$}
+  {Runs through the four vertices of the seed.}
+  {}
+  {lem:seeds}
+\ReaderUse{proof-lem:seeds}{lem:seeds}{B}
+\ReaderSymbol{proof-lem:seeds}{t}
+  {Centre of the trace}{Point of $K$}
+  {The frame point on the line of the trace $B$.}
+  {}
+  {proof-lem:seeds}
+\ReaderSymbol{proof-lem:seeds}{z}
+  {Outside vertex}{Vertex not in $B$}
+  {A vertex whose neighbours on $B$ are counted.}
+  {}
+  {proof-lem:seeds}
+\ReaderSymbol{proof-lem:seeds}{u}
+  {Other centre}{Point of $K\setminus\{t\}$}
+  {One of the three frame points through which $z$ can reach the line of $B$.}
+  {}
+  {proof-lem:seeds}
+\ReaderSymbol{lem:local-trace}{v}
+  {Base vertex}{Element of $V_K$}
+  {The vertex whose four traces are to be separated.}
+  {}
+  {lem:local-trace}
+\ReaderSymbol{lem:local-trace}{u}
+  {First neighbour}{Element of $N(v)$}
+  {A neighbour of $v$, adjacent to $w$.}
+  {}
+  {lem:local-trace}
+\ReaderSymbol{lem:local-trace}{w}
+  {Second neighbour}{Element of $N(v)$}
+  {A neighbour of $v$, adjacent to $u$.}
+  {}
+  {lem:local-trace}
+\ReaderUse{proof-lem:local-trace}{lem:local-trace}{v}
+\ReaderUse{proof-lem:local-trace}{lem:local-trace}{u}
+\ReaderUse{proof-lem:local-trace}{lem:local-trace}{w}
+\ReaderSymbol{proof-lem:local-trace}{B_i}
+  {Trace through the base vertex}{Tangent trace}
+  {One of the four tangent traces that contain $v$.}
+  {}
+  {proof-lem:local-trace}
+\ReaderAlias{proof-lem:local-trace}{B_i}{B_1}
+\ReaderAlias{proof-lem:local-trace}{B_i}{B_2}
+\ReaderAlias{proof-lem:local-trace}{B_i}{B_4}
+\ReaderSymbol{proof-lem:local-trace}{i}
+  {Trace index}{Integer from $1$ to $4$}
+  {Numbers the four traces through $v$.}
+  {}
+  {proof-lem:local-trace}
+\ReaderSymbol{thm:recognition}{G}
+  {Input graph}{Graph on $n$ vertices}
+  {The graph to be tested. It is given by answers to adjacency queries.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{V}
+  {Vertex set}{Set}
+  {$V(G)$ is the set of vertices of $G$.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{\phi}
+  {Coordinate certificate}{Bijection}
+  {Assigns a legal coordinate pair to every vertex so that adjacency is preserved in both directions.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{x}
+  {First coordinate}{Element of $\F_q\setminus\{0,1\}$}
+  {The first coordinate assigned to a vertex.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{y}
+  {Second coordinate}{Element of $\F_q\setminus\{0,1\}$}
+  {The second coordinate assigned to a vertex. It differs from $x$.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{sec:algorithm}{\Omega_{\F_q}}
+  {Legal pairs}{Set of coordinate pairs}
+  {The pairs of distinct elements of $\F_q\setminus\{0,1\}$.}
+  {}
+  {prop:normal}
+\ReaderUse{proof-thm:recognition}{thm:recognition}{G}
+\ReaderUse{proof-thm:recognition}{thm:recognition}{V}
+\ReaderSymbol{proof-thm:recognition}{v}
+  {Vertex}{Vertex of $G$}
+  {The vertex at which the neighbourhood is split.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{u}
+  {Neighbour}{Element of $N(v)$}
+  {A neighbour of $v$ in the local splitting.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{w}
+  {Neighbour}{Element of $N(v)$}
+  {A second neighbour of $v$ in the local splitting.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{v_0}
+  {Starting vertex}{Vertex of $G$}
+  {The first vertex at which the neighbourhood is split.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{B_1}
+  {Starting trace}{Recorded clique}
+  {A trace through $v_0$. The splitting is repeated at each of its vertices.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{B_2}
+  {Starting trace}{Recorded clique}
+  {A second trace through $v_0$. The splitting is repeated at each of its vertices.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{D_K}
+  {Disjointness graph}{Simple graph}
+  {The graph of disjoint pairs of tangent traces. The algorithm works in the part on the recovered traces.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{N_{D_K}}
+  {Neighbourhood among traces}{Set of traces}
+  {The recovered traces disjoint from the given one.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{A}
+  {Recovered trace}{Vertex of the disjointness graph}
+  {One end of an edge from which a class is closed.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{B}
+  {Recovered trace}{Vertex of the disjointness graph}
+  {The other end of an edge from which a class is closed.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{D}
+  {Common alphabet}{Set of $q-2$ symbols}
+  {The labels shared by rows, columns and the third class.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{x}
+  {Row label}{Element of $D$}
+  {The label of a trace in the first class. Later it is the first field coordinate.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{y}
+  {Column label}{Element of $D$}
+  {The label of a trace in the second class. Later it is the second field coordinate.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{\F_q^\times}
+  {Multiplicative group}{Cyclic group of order $q-1$}
+  {The nonzero elements of $\F_q$ under multiplication.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{a}
+  {Table symbol}{Element of $D\cup\{1\}$}
+  {The first factor in the product read from the division table.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{b}
+  {Table symbol}{Element of $D\cup\{1\}$}
+  {The second factor in the product read from the division table.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{passage:optimality}{a}
+  {Vertex}{Vertex of $G$}
+  {One end of the pair that the procedure never queries.}
+  {}
+  {passage:optimality}
+\ReaderSymbol{passage:optimality}{b}
+  {Vertex}{Vertex of $G$}
+  {The other end of the pair that the procedure never queries.}
+  {}
+  {passage:optimality}
+
+% --- Section 9 ---
+\ReaderUse{sec:boundary}{paper-start}{q}
+\ReaderUse{sec:boundary}{lem:frame-clique}{K}
+\ReaderUse{sec:boundary}{sec:def}{G_K}
+\ReaderUse{sec:boundary}{sec:introduction}{\Aut}
+\ReaderUse{sec:boundary}{sec:introduction}{e}
+\ReaderUse{sec:boundary}{sec:introduction}{F}
+\ReaderSymbol{sec:boundary}{G}
+  {Continuation graph of a frame}{Simple graph}
+  {The graph whose vertices and edges are partitioned.}
+  {}
+  {sec:boundary}
+\ReaderSymbol{sec:boundary}{V}
+  {Vertex set}{Set}
+  {$V(G)$ is the set of vertices of the graph $G$.}
+  {}
+  {sec:boundary}
+\ReaderSymbol{sec:boundary}{K_{q-3}}
+  {Complete graph}{Graph}
+  {The graph in which every two of its vertices are joined. The subscript is the number of vertices.}
+  {}
+  {sec:boundary}
+\ReaderAlias{sec:boundary}{K_{q-3}}{K_6}
+\ReaderAlias{sec:boundary}{K_{q-3}}{K_2}
+\ReaderSymbol{prop:boundary}{b}
+  {Number of blocks}{Integer}
+  {The number of cliques with $q-3$ vertices.}
+  {}
+  {prop:boundary}
+\ReaderSymbol{prop:boundary}{a}
+  {Number of parallel classes}{Integer}
+  {The number of partitions of the vertices into cliques with $q-3$ vertices.}
+  {}
+  {prop:boundary}
+\ReaderSymbol{prop:boundary}{r}
+  {Number of resolutions}{Integer}
+  {The number of sets of four parallel classes whose blocks partition the edges.}
+  {}
+  {prop:boundary}
+\ReaderUse{proof-prop:boundary}{prop:boundary}{r}
+\ReaderSymbol{sec:boundary}{\F_8}
+  {Finite field}{Field}
+  {The field with the number of elements shown in the subscript.}
+  {}
+  {sec:boundary}
+\ReaderAlias{sec:boundary}{\F_8}{\F_2}
+\ReaderAlias{sec:boundary}{\F_8}{\F_5}
+\ReaderSymbol{passage:exceptional}{a}
+  {Generator of the field}{Element of $\F_8$}
+  {A root of $a^3+a+1$. Elements are encoded by their binary coefficients on $1,a,a^2$.}
+  {}
+  {passage:exceptional}
+\ReaderSymbol{passage:exceptional}{\tau}
+  {Exceptional involution}{Permutation of the $30$ vertices}
+  {The displayed graph automorphism at $q=8$ that no semilinear map induces.}
+  {}
+  {passage:exceptional}
+\ReaderSymbol{sec:boundary}{S_4}
+  {Symmetric group}{Group}
+  {All permutations of as many objects as the subscript says.}
+  {}
+  {sec:boundary}
+\ReaderAlias{sec:boundary}{S_4}{S_3}
+\ReaderSymbol{sec:boundary}{C_2}
+  {Cyclic group}{Group of order $2$}
+  {The group with two elements.}
+  {}
+  {sec:boundary}
+\ReaderSymbol{sec:boundary}{A_3}
+  {Alternating group}{Group of order $3$}
+  {The even permutations of three objects.}
+  {}
+  {sec:boundary}
+\ReaderUse{proof-cor:exceptional-groups}{passage:exceptional}{\tau}
+\ReaderUse{proof-cor:exceptional-groups}{passage:words}{s_1}
+\ReaderUse{proof-cor:exceptional-groups}{passage:words}{s_2}
+\ReaderUse{proof-cor:exceptional-groups}{passage:words}{s_3}
+\ReaderSymbol{proof-cor:exceptional-groups}{s_i}
+  {Frame transposition}{Map on vertices}
+  {One of the three maps $s_1,s_2,s_3$.}
+  {}
+  {proof-cor:exceptional-groups}
+\ReaderSymbol{proof-cor:exceptional-groups}{i}
+  {Index}{Integer from $1$ to $3$}
+  {Numbers the three frame transpositions.}
+  {}
+  {proof-cor:exceptional-groups}
+\ReaderSymbol{proof-cor:exceptional-groups}{H}
+  {Projective frame stabilizer}{Group isomorphic to $S_4$}
+  {The group generated by $s_1,s_2,s_3$.}
+  {}
+  {proof-cor:exceptional-groups}
+\ReaderSymbol{proof-cor:exceptional-groups}{\sigma}
+  {Frobenius map}{Permutation of order $3$}
+  {Squares both coordinates of every vertex at $q=8$.}
+  {}
+  {proof-cor:exceptional-groups}
+\ReaderSymbol{proof-cor:exceptional-groups}{x}
+  {First coordinate}{Element of $\F_8\setminus\{0,1\}$}
+  {The first coordinate of a vertex.}
+  {}
+  {proof-cor:exceptional-groups}
+\ReaderSymbol{proof-cor:exceptional-groups}{y}
+  {Second coordinate}{Element of $\F_8\setminus\{0,1\}$}
+  {The second coordinate of a vertex.}
+  {}
+  {proof-cor:exceptional-groups}
+\ReaderSymbol{proof-cor:exceptional-groups}{s}
+  {Exchange of two frame points}{Element of $H$}
+  {The map $s_2s_3s_2$. It exchanges the second and fourth frame points.}
+  {}
+  {proof-cor:exceptional-groups}
+\ReaderSymbol{proof-cor:exceptional-groups}{z}
+  {Nonambient involution}{Automorphism of $G_K$}
+  {The map $s\tau$ at $q=8$. It commutes with $H$ and inverts $\sigma$.}
+  {}
+  {proof-cor:exceptional-groups}
+\ReaderSymbol{proof-cor:exceptional-groups}{L}
+  {Complementary factor}{Group isomorphic to $S_3$}
+  {The group generated by $\sigma$ and $z$.}
+  {}
+  {proof-cor:exceptional-groups}
+\ReaderSymbol{proof-cor:exceptional-groups}{\rho}
+  {Central involution}{Automorphism of $G_K$}
+  {At $q=5$ it exchanges every vertex with the one vertex not adjacent to it.}
+  {}
+  {proof-cor:exceptional-groups}
+
+% --- Section 10 ---
+\ReaderUse{sec:remarks}{sec:def}{K}
+\ReaderUse{sec:remarks}{sec:def}{G_K}
+\ReaderUse{sec:remarks}{sec:def}{V_K}
+\ReaderUse{sec:remarks}{sec:def}{k}
+\ReaderUse{sec:remarks}{sec:introduction}{F}
+\ReaderUse{sec:remarks}{paper-start}{q}
+\ReaderSymbol{sec:remarks}{M_{0,5}}
+  {Moduli space of marked points}{Algebraic variety}
+  {Ordered configurations of distinct points on the projective line, up to projectivities. The last subscript is the number of points.}
+  {}
+  {sec:remarks}
+\ReaderAlias{sec:remarks}{M_{0,5}}{M_{0,4}}
+\ReaderSymbol{sec:remarks}{\Aut}
+  {Automorphism group}{Group}
+  {The group of automorphisms of the algebraic variety over the complex numbers.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{\overline{M}_{0,n}}
+  {Compactified moduli space}{Projective variety}
+  {The compactification of the space of $n$ distinct marked points on the projective line.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{\mathbb C}
+  {Complex numbers}{Field}
+  {The field over which the cited automorphism theorem is stated.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{n}
+  {Number of marked points}{Integer $\ge5$}
+  {The number of marked points in the cited theorem.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{S_n}
+  {Symmetric group}{Group}
+  {All permutations of the $n$ marked points.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{x}
+  {Fourth marked point}{Element of $F\setminus\{0,1\}$}
+  {The fourth marking, equal to the first coordinate of the legal point.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{y}
+  {Fifth marked point}{Element of $F\setminus\{0,1\}$}
+  {The fifth marking, equal to the second coordinate of the legal point.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{\Delta_K}
+  {Complex of legal extensions}{Simplicial complex}
+  {The sets of points that can be added to $K$ together so that the result is an arc.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{X}
+  {Joint extension}{Subset of $V_K$}
+  {A set of legal points considered for adding to $K$ all at once.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{m}
+  {Largest spread clique}{Function of $k$}
+  {$m(k)$ is the largest size of a clique that lies in no single tangent trace, over all $k$-arcs in finite planes.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{r}
+  {Largest mixed family}{Function of $k$}
+  {$r(k)$ is the largest number of tangent lines with nonempty, pairwise disjoint traces that use at least two centres.}
+  {}
+  {sec:remarks}
+\ReaderUse{prob:list-recognition}{sec:algorithm}{n}
+\ReaderUse{prob:list-recognition}{sec:algorithm}{\Theta}
+\ReaderUse{prob:list-recognition}{paper-start}{O}
+\ReaderUse{references}{sec:remarks}{\overline{M}_{0,n}}
+
+% --- Appendix A ---
+\ReaderUse{sec:verification}{paper-start}{q}

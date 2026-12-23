@@ -68,13 +68,13 @@
     },
     {
       "cautions": "Written argument or scope remark; no Lean formalization claimed.",
-      "conclusion": "Disjoint union of projective-direction clique fibres",
+      "conclusion": "Disjoint union of q+1 cliques of size q; every transposition of adjacent vertices is an automorphism and none is induced by a collineation",
       "coverage": "absent",
       "declarations": [],
-      "hypotheses": "One selected point in PG(n,q)",
+      "hypotheses": "One selected point in any plane of order q",
       "label": "prop:one-point",
       "objects": "Continuation graphs and the projective or algebraic structures specified in the statement.",
-      "statement_sha256": "f24e4ea68d2f5ae0379ecc6592c6977ee8727576a55bb006ac181ea4e1fc3e14",
+      "statement_sha256": "06a222171896354bde5cd6172ae2abe59c9cc69517bd7d857d758a389df20017",
       "terminal_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {

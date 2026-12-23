@@ -1,0 +1,15 @@
+.cgr .map-svg text,
+.cgr .oct-svg text { text-anchor:middle; dominant-baseline:central }
+.cgr .map-svg .cap,
+.cgr .oct-svg .cap { fill:var(--muted) }
+.cgr .map-svg line { stroke:var(--muted); stroke-width:1.1; opacity:.55 }
+.cgr .map-svg line.chosen { stroke:var(--blue); stroke-width:2.6; opacity:1 }
+.cgr .map-svg line.chosen.scattered { stroke:var(--rust); stroke-dasharray:6 3 }
+.cgr .map-svg .mark { fill:none; stroke:var(--blue); stroke-width:1.8 }
+.cgr .map-svg .mark.scattered { stroke:var(--rust); stroke-dasharray:4 2 }
+.cgr .oct-svg .edge { stroke:var(--muted); stroke-width:1.1; opacity:.6 }
+.cgr .oct-svg .trace { stroke:var(--blue); stroke-width:4 }
+.cgr .oct-svg .trace.moved { stroke:var(--rust); stroke-dasharray:9 4 }
+.cgr .oct-svg .disc { fill:var(--wash); stroke:var(--ink); stroke-width:1.1 }
+.cgr .oct-svg .disc.swapped { stroke:var(--rust); stroke-width:2.4 }
+.cgr svg { max-width:560px; margin:0 auto }

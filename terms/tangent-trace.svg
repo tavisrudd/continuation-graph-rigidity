@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 250" width="1020" height="750">
+<path d="M4.0 150.9L166.8 4.0" stroke="var(--muted)" stroke-opacity=".7" stroke-width="1.1"/>
+<path d="M4.0 127.1L336.0 73.9" stroke="var(--muted)" stroke-opacity=".7" stroke-width="1.1"/>
+<path d="M4.0 101.3L227.4 246.0" stroke="var(--muted)" stroke-opacity=".7" stroke-width="1.1"/>
+<path d="M88.7 4.0L336.0 134.4" stroke="var(--muted)" stroke-opacity=".7" stroke-width="1.1"/>
+<path d="M132.3 4.0L185.0 246.0" stroke="var(--muted)" stroke-opacity=".7" stroke-width="1.1"/>
+<path d="M160.2 246.0L294.7 4.0" stroke="var(--muted)" stroke-opacity=".7" stroke-width="1.1"/>
+<path d="M4.0 121.4L336.0 128.0" stroke="var(--blue)" stroke-width="2.2"/>
+<circle cx="16" cy="121.6" r="4.6" fill="var(--blue)"/>
+<circle cx="58" cy="122.4" r="4.6" fill="var(--blue)"/>
+<circle cx="79" cy="122.9" r="4.6" fill="var(--blue)"/>
+<circle cx="100" cy="123.3" r="4.6" fill="var(--blue)"/>
+<circle cx="121" cy="123.7" r="4.6" fill="var(--blue)"/>
+<circle cx="142" cy="124.1" r="4.6" fill="var(--blue)"/>
+<circle cx="184" cy="125.0" r="4.6" fill="var(--blue)"/>
+<circle cx="205" cy="125.4" r="4.6" fill="var(--blue)"/>
+<circle cx="247" cy="126.2" r="4.6" fill="var(--blue)"/>
+<circle cx="268" cy="126.6" r="4.6" fill="var(--blue)"/>
+<circle cx="289" cy="127.1" r="4.6" fill="var(--blue)"/>
+<circle cx="310" cy="127.5" r="4.6" fill="var(--blue)"/>
+<circle cx="323.4" cy="127.7" r="4.6" fill="var(--paper)" stroke="var(--rust)" stroke-width="1.8"/>
+<circle cx="158.5" cy="124.5" r="4.6" fill="var(--paper)" stroke="var(--rust)" stroke-width="1.8"/>
+<circle cx="227.0" cy="125.8" r="4.6" fill="var(--paper)" stroke="var(--rust)" stroke-width="1.8"/>
+<rect x="30" y="116" width="12" height="12" fill="var(--ink)"/>
+<rect x="132" y="24" width="12" height="12" fill="var(--ink)"/>
+<rect x="242" y="82" width="12" height="12" fill="var(--ink)"/>
+<rect x="172" y="208" width="12" height="12" fill="var(--ink)"/>
+<text x="32" y="148" fill="var(--ink)" font-family="STIX Two Text,serif" font-size="19" font-style="italic" text-anchor="middle">t</text>
+</svg>
